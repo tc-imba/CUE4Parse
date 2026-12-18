@@ -21,7 +21,7 @@ public sealed partial class Aion2DatFileEncryption
         if (AesKeys.Count != 0)
             return;
 
-        var keyManifest = provider.Files.Values.FirstOrDefault(x => x.Path.EndsWith("/key_manifest.dat", StringComparison.OrdinalIgnoreCase))
+        var keyManifest = provider.Files.Values.FirstOrDefault(x => x.Path.Replace('\\', '/').EndsWith("Content/StartUpData/Table/key_manifest.dat", StringComparison.OrdinalIgnoreCase))
             ?? throw new ParserException("Unable to locate key_manifest.dat");
 
         try
