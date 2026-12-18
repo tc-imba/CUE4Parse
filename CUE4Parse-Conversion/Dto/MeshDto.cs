@@ -468,7 +468,7 @@ public sealed class SkeletalMeshDto : SkeletonDto
     private void ParseMeshRenderData(USkinnedAsset mesh, ExportOptions options)
     {
         var lodInfo = mesh.LODInfo;
-        foreach (var sourceLodIndex in options.MeshQuality.GetRange(mesh.LODModels!.Length, i => mesh.LODModels[i].SkipLod))
+        foreach (var sourceLodIndex in options.MeshQuality.GetRange(mesh.LODModels!.Length, i => mesh.LODModels[i] is null || mesh.LODModels[i].SkipLod))
         {
             var screenSize = lodInfo is not null && sourceLodIndex < lodInfo.Length ? lodInfo[sourceLodIndex].ScreenSize.Value : 1.0f;
             LODs.Add(MeshLodDto<SkinnedMeshVertex>.FromSkeletalMesh(this, options, sourceLodIndex, mesh.LODModels[sourceLodIndex], screenSize));

@@ -131,7 +131,7 @@ namespace CUE4Parse.FileProvider
                 }
 
                 // Register local file only if it has a known extension, we don't need every file
-                if (!GameFile.UeKnownExtensionsSet.Contains(upperExt))
+                if (!GameFile.UeKnownExtensionsSet.Contains(upperExt) && !(Versions.Game is EGame.GAME_Aion2 && upperExt is "DAT"))
                     continue;
                 if (!GameFile.UePackagePayloadExtensionsSet.Contains(upperExt))
                     packageCount++;
